@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 03. 03. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-03-03 12:25:58 krylon>
+// Time-stamp: <2026-03-03 12:31:31 krylon>
 
 // Package model provides data types used throughout the application.
 package model
@@ -14,6 +14,7 @@ type Page struct {
 	ID        int64
 	Addr      string
 	Timestamp time.Time
+	Expires   time.Time
 	Body      []byte
 }
 
