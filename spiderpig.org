@@ -1,5 +1,5 @@
 # -*- mode: org; fill-column: 78; -*-
-# Time-stamp: <2026-03-03 15:58:59 krylon>
+# Time-stamp: <2026-03-06 17:14:56 krylon>
 #+TAGS: internals(i) ui(u) bug(b) feature(f)
 #+TAGS: database(d) design(e), meditation(m)
 #+TAGS: optimize(o) refactor(r) cleanup(c)
@@ -7,29 +7,32 @@
 #+TODO: MEDITATE(m) PLANNING(p) | SUSPENDED(s)
 #+PRIORITIES: A G D
 
-* Spiderpig [0/0]
+* Spiderpig [0/2]
   :PROPERTIES:
   :COOKIE_DATA: todo recursive
-  :VISIBILITY: children
+  :VISIBILITY: all
   :END:
   Initially, I thought to use ergo, a framework that provides Erlang-style
   concurrency in Go. But reading the documentation, it looks more complex than
   I can handle and more complex than I need. I still like the idea, though.
 ** Clocktable
    #+BEGIN: clocktable :scope file :maxlevel 255 :emphasize t
-   #+CAPTION: Clock summary at [2026-03-03 Di 15:58]
-   | Headline               | Time   |        |      |
-   |------------------------+--------+--------+------|
-   | *Total time*           | *0:17* |        |      |
-   |------------------------+--------+--------+------|
-   | *Spiderpig [0/0]*      | *0:17* |        |      |
-   | \_  /Components [0/1]/ |        | /0:17/ |      |
-   | \_    Model [0/0]      |        |        | 0:17 |
+   #+CAPTION: Clock summary at [2026-03-06 Fr 17:14]
+   | Headline               | Time    |         |      |      |
+   |------------------------+---------+---------+------+------|
+   | *Total time*           | *10:18* |         |      |      |
+   |------------------------+---------+---------+------+------|
+   | *Spiderpig [0/2]*      | *10:18* |         |      |      |
+   | \_  /Components [0/2]/ |         | /10:18/ |      |      |
+   | \_    Model [0/0]      |         |         | 0:17 |      |
+   | \_    Database [0/1]   |         |         | 2:37 |      |
+   | \_    Crawler [0/4]    |         |         | 7:24 |      |
+   | \_      Cache          |         |         |      | 4:08 |
    #+END:
-** Components [0/1]
+** Components [0/2]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
-   :VISIBILITY: children
+   :VISIBILITY: all
    :END:
 *** Model [0/0]
     :LOGBOOK:
@@ -38,7 +41,10 @@
 *** Database [0/1]
     :PROPERTIES:
     :COOKIE_DATA: todo recursive
-    :VISIBILITY: children
+    :VISIBILITY: all
+    :END:
+    :LOGBOOK:
+    CLOCK: [2026-03-04 Mi 13:49]--[2026-03-04 Mi 16:26] =>  2:37
     :END:
     I am probably going to end up using SQLite and /possibly/ something like
     Badger or BoltDB on the side. But I have this idea of using a more
@@ -53,10 +59,25 @@
      pages around. So at the very least, I should compress the data.
      Do I want to store the pages in the SQLite database, or in a separate
      Key-value-store?
-*** Crawler [0/0]
-**** robots.txt
+*** Crawler [0/4]
+    :PROPERTIES:
+    :COOKIE_DATA: todo recursive
+    :VISIBILITY: all
+    :END:
+    :LOGBOOK:
+    CLOCK: [2026-03-06 Fr 13:50]--[2026-03-06 Fr 14:07] =>  0:17
+    CLOCK: [2026-03-05 Do 14:11]--[2026-03-05 Do 17:09] =>  2:58
+    CLOCK: [2026-03-04 Mi 13:48]--[2026-03-04 Mi 13:49] =>  0:01
+    :END:
+**** TODO Cache
+     :LOGBOOK:
+     CLOCK: [2026-03-06 Fr 14:07]--[2026-03-06 Fr 17:14] =>  3:07
+     CLOCK: [2026-03-05 Do 13:10]--[2026-03-05 Do 14:11] =>  1:01
+     :END:
+**** TODO Blacklist
+**** TODO robots.txt
      Like this: https://github.com/temoto/robotstxt
-**** HTML Processing
+**** TODO HTML Processing
      HTMLQuery - https://github.com/antchfx/htmlquery - this one uses an
      XPath-like syntax, which I have used before, but it's been a long time.
      There is also GoQuery, which offers a jQuery-like interface, something I
@@ -65,16 +86,24 @@
 ** Features [0/0]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
-   :VISIBILITY: children
+   :VISIBILITY: all
    :END:
+*** Out of Context [0/0]
+    :PROPERTIES:
+    :COOKIE_DATA: todo recursive
+    :VISIBILITY: all
+    :END:
+    I am kind of torn about Context. OTOH, my primitive toy applications
+    probably are far too simple to see any benefits. Then again, I like the
+    idea and want to learn what it is like.
 ** Bugs [0/0]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
-   :VISIBILITY: children
+   :VISIBILITY: all
    :END:
 ** Notes [0/0]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
-   :VISIBILITY: children
+   :VISIBILITY: all
    :END:
    
