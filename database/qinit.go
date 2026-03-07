@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 03. 03. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-03-03 14:10:54 krylon>
+// Time-stamp: <2026-03-04 15:31:35 krylon>
 
 package database
 
@@ -13,9 +13,10 @@ CREATE TABLE page (
     addr TEXT UNIQUE NOT NULL,
     timestamp INTEGER,
     expires INTEGER,
-    body BLOB,
+    body BLOB
 ) STRICT
 `,
+	"CREATE INDEX page_body_idx ON page (body IS NULL)",
 	`
 CREATE TABLE link (
     id INTEGER PRIMARY KEY,
@@ -27,7 +28,7 @@ CREATE TABLE link (
         ON DELETE CASCADE,
     FOREIGN KEY (dst) REFERENCES page (id)
         ON UPDATE RESTRICT
-        ON DELETE CASCADE,
+        ON DELETE CASCADE
 ) STRICT
 `,
 	"CREATE INDEX lnk_src_idx ON link (src)",

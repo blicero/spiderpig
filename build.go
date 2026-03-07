@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 01. 02. 2021 by Benjamin Walkenhorst
 // (c) 2021 Benjamin Walkenhorst
-// Time-stamp: <2026-03-02 22:35:25 krylon>
+// Time-stamp: <2026-03-04 16:35:38 krylon>
 
 //go:build ignore
 
@@ -58,15 +58,24 @@ var candidates = map[string][]string{
 	"generate": {
 		"common",
 		"logdomain",
+		"database/query",
 	},
-	"test": {},
 	"vet": {
 		"logdomain",
 		"common",
+		"model",
+		"database",
+		"database/query",
 	},
 	"lint": {
 		"logdomain",
 		"common",
+		"model",
+		"database",
+		"database/query",
+	},
+	"test": {
+		"database",
 	},
 }
 
