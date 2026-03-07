@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 02. 03. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-03-02 22:24:00 krylon>
+// Time-stamp: <2026-03-05 13:18:05 krylon>
 
 package logdomain
 
@@ -13,6 +13,7 @@ type ID uint8
 
 const (
 	Crawler ID = iota
+	Cache
 	Database
 	Scraper
 )
@@ -21,6 +22,7 @@ const (
 func All() []ID {
 	return []ID{
 		Crawler,
+		Cache,
 		Database,
 		Scraper,
 	}
